@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asistencia | Empresa</title>
+    <style>
+      :root {
+        --primary: #1d4ed8;
+        --primary-hover: #1e40af;
+        --secondary: #059669;
+        --secondary-hover: #047857;
+        --danger: #dc2626;
+        --danger-hover: #b91c1c;
+        --bg: #eef2ff;
+        --card: #ffffff;
+        --muted: #4b5563;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      button {
+        border: 0;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.9rem;
+        cursor: pointer;
+      }
+
+      .btn-entry {
+        background: var(--secondary);
+        color: white;
+      }
+
+      .btn-entry:hover {
+        background: var(--secondary-hover);
+      }
+
+      .btn-exit {
+        background: var(--danger);
+        color: white;
+      }
+
+      .btn-exit:hover {
+        background: var(--danger-hover);
+      }
+
+      .btn-logout {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-logout:hover {
+        background: var(--primary-hover);
+      }
+
+      #statusMessage {
+        min-height: 1.2rem;
+        margin-top: 0.75rem;
+        font-weight: 600;
+      }
+
+      .ok {
+        color: #047857;
+      }
+
+      .error {
+        color: #b91c1c;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #e5e7eb;
+        padding: 0.55rem;
+        text-align: left;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      @media (max-width: 640px) {
+        .actions {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="card header">
+        <div>
+          <h1 style="margin: 0">Control de Asistencia</h1>
+          <div id="userInfo" class="muted"></div>
+        </div>
+        <button id="logoutBtn" class="btn-logout">Cerrar sesión</button>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top: 0">Marcación</h2>
+        <div class="actions">
+          <button id="btnEntrada" class="btn-entry">Marcar entrada</button>
+          <button id="btnSalida" class="btn-exit">Marcar salida</button>
+        </div>
+        <div id="statusMessage" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top: 0">Mi historial</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Fecha y hora</th>
+                <th>Lat</th>
+                <th>Lng</th>
+                <th>Distancia (m)</th>
+              </tr>
+            </thead>
+            <tbody id="myHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="adminSection" class="card" style="display: none">
+        <h2 style="margin-top: 0">Vista administrador (todos los usuarios)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>Tipo</th>
+                <th>Fecha y hora</th>
+                <th>Lat</th>
+                <th>Lng</th>
+                <th>Distancia (m)</th>
+              </tr>
+            </thead>
+            <tbody id="allHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
